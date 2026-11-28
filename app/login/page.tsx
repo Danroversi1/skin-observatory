@@ -6,7 +6,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <main className="login">
       <a href="/" className="brand">← Skin Observatory</a>
       <h1 style={{ fontSize: '2.2rem' }}>Collaborator sign-in</h1>
-      <p>Enter your email and we’ll send a one-time sign-in link. Commenting is limited to invited collaborators.</p>
+      <p>Enter your email and we’ll send a one-time sign-in link. Your notes will show your name, not your email. Commenting is limited to invited collaborators.</p>
       {error && <div className="msg err">That sign-in link didn’t work or has expired. Request a new one.</div>}
       <LoginForm next={next ?? '/'} />
     </main>

@@ -15,6 +15,10 @@ export default function Feedback({ sections }: { sections: readonly { id: string
   const [body, setBody] = useState('');
   const [access, setAccess] = useState<Access>(supabase ? 'loading' : 'unconfigured');
   const [email, setEmail] = useState('');
+  const [name, setName] = useState<string | null>(null);
+  const [nameInput, setNameInput] = useState('');
+  const [nameError, setNameError] = useState('');
+  const [editingName, setEditingName] = useState(false);
   const [state, setState] = useState<'idle' | 'saving' | 'saved'>('idle');
   const [error, setError] = useState('');
   const panel = useRef<HTMLDivElement>(null);
@@ -29,6 +33,10 @@ export default function Feedback({ sections }: { sections: readonly { id: string
       setEmail(data.user.email ?? '');
       // Picks up an invitation issued after this person first signed in.
       const { data: role } = await supabase!.rpc('claim_invite');
+      if (role) {
+        const { data: n } = await supabase!.rpc('my_display_name');
+        if (alive) setName((n as string | null) || null);
+      }
       if (alive) setAccess((role as Role | null) ?? 'no-access');
     }
     load();
@@ -78,7 +86,7 @@ export default function Feedback({ sections }: { sections: readonly { id: string
     setError('');
     // author_id, author_name and status are set by the database, not the browser.
     const { error } = await supabase.from('comments').insert({
-      section, body: body.trim(), selected_text: quote || null, author_name: email || 'collaborator',
+      section, body: body.trim(), selected_text: quote || null, author_name: name || 'collaborator',
     });
     if (error) {
       setError(error.code === '42501' ? 'You don’t have access to comment on this project.' : error.message);
@@ -90,7 +98,19 @@ export default function Feedback({ sections }: { sections: readonly { id: string
     }
   }
 
-  const canComment = access === 'owner' || access === 'editor' || access === 'commenter';
+  const isMember = access === 'owner' || access === 'editor' || access === 'commenter';
+  const needName = isMember && (!name || editingName);
+  const canComment = isMember && !needName;
+
+  async function saveName(e: React.FormEvent) {
+    e.preventDefault();
+    if (!supabase) return;
+    setNameError('');
+    const { data, error } = await supabase.rpc('set_display_name', { p_name: nameInput });
+    if (error) return setNameError(error.message);
+    setName(data as string);
+    setEditingName(false);
+  }
   const over = body.length > MAX_COMMENT;
 
   return (
@@ -115,6 +135,19 @@ export default function Feedback({ sections }: { sections: readonly { id: string
           )}
           {access === 'no-access' && (
             <div className="msg err">You’re signed in as {email}, but this address hasn’t been given access to the project. Ask the project owner for an invitation.</div>
+          )}
+
+          {needName && (
+            <form onSubmit={saveName} style={{ display: 'grid', gap: 12 }}>
+              <div className="msg">{name ? 'Change the name shown on your notes.' : 'What name should appear on your notes? Your email stays private.'}</div>
+              <div className="field">
+                <label htmlFor="fb-name">Your name</label>
+                <input id="fb-name" value={nameInput} onChange={(e) => setNameInput(e.target.value)} maxLength={60} required autoComplete="name" />
+              </div>
+              {nameError && <div className="msg err">{nameError}</div>}
+              <button className="btn" disabled={nameInput.trim().length < 2}>Save name</button>
+              {editingName && <button type="button" className="btn ghost" onClick={() => setEditingName(false)}>Cancel</button>}
+            </form>
           )}
 
           {quote && <blockquote>{quote}</blockquote>}
@@ -142,7 +175,7 @@ export default function Feedback({ sections }: { sections: readonly { id: string
               <button className="btn" disabled={state === 'saving' || over || !body.trim()}>
                 {state === 'saving' ? 'Saving…' : 'Submit note'}
               </button>
-              <div className="count">Signed in as {email} · {access}</div>
+              <div className="count">Signed in as {name} · {access} · <a href="#" onClick={(e) => { e.preventDefault(); setNameInput(name ?? ''); setEditingName(true); }}>change name</a></div>
             </form>
           )}
         </aside>
