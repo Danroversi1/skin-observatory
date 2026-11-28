@@ -83,3 +83,4 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
   section.block { padding: 56px 0; }
   body { font-size: 16px; }
 }
+.money-table.hrs td:first-child{width:20%}.money-table.hrs td:nth-child(n+2){font-weight:400;white-space:normal;width:auto}.money-table.hrs td:last-child{white-space:nowrap}.money-table.hrs{margin-bottom:24px}.hrs-notes{margin-top:0}@media(max-width:520px){.money-table.hrs{display:block;overflow-x:auto}}
