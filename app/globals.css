@@ -16,6 +16,15 @@
 @media(max-width:800px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.stat-grid{grid-template-columns:1fr}.money-table.ladder,.money-table.trail{display:block;overflow-x:auto}}
 sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);text-decoration:none}.footnotes{font-size:13px;color:var(--muted);padding-left:22px;columns:2;column-gap:36px;margin:0}.footnotes li{margin:0 0 7px;break-inside:avoid}.footnotes a{color:var(--green)}.footnotes li:target{background:var(--lime)}@media(max-width:700px){.footnotes{columns:1}}
 .bar.travel{background:#fff;border:1px dashed var(--coral);color:#8a3a28}.timeline-wrap .brief-grid .brief-card{min-height:0;background:var(--paper)}.profile .xref,.consultant .xref{margin-right:14px}
+/* Movable schedule */
+.calendar-grid .sched-hint{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}.calendar-grid .sched-hint.err{color:#9c2f1c}
+.cal-card{transition:outline-color .15s}.cal-card.over{outline:2px dashed var(--green);outline-offset:-2px;background:#f4f9f3}
+.sched-list{list-style:none;margin:8px 0 0;padding:0}.sched-item{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}.sched-item:first-child{border-top:0}
+.sched-item.dragging{opacity:.4}.sched-item.before{box-shadow:0 -3px 0 var(--coral)}
+.sched-item .phase{margin:0 0 5px;font-size:10px;padding:3px 6px}.sched-item .phase.p-prep{background:#c9e4ed;color:#1f4a5a}.sched-item .phase.p-prod{background:#f0785e;color:#fff}.sched-item .phase.p-post{background:#d5c8df;color:#3f2f52}.sched-item .phase.p-book{background:#e5efe6;color:#245b4c}.sched-item .phase.p-rd{background:#d8ed8f;color:#33471a}
+.sched-item .handle{cursor:grab;user-select:none;color:var(--muted);font-size:16px;line-height:1.2;padding:2px 3px;border-radius:3px}.sched-item .handle:hover{background:var(--line);color:var(--ink)}.sched-item .handle:active{cursor:grabbing}
+.sched-movebtn{background:none;border:0;padding:0;margin-top:4px;font-size:12px;color:var(--green);text-decoration:underline;cursor:pointer}.sched-move{margin-top:6px;font-size:13px;padding:4px;max-width:100%}
+.cal-card p.sched-empty{font-style:italic;margin-top:10px}
 
 /* Collaboration tools: feedback panel, review board, sign-in. */
 :root{--card:#fff;--blue-ink:#3d6a8f}
