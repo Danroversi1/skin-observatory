@@ -7,7 +7,7 @@ export const statusLabel = (s: Status) => (s === 'action_required' ? 'action req
 export type Role = 'owner' | 'editor' | 'commenter';
 
 export type Comment = {
-  id: string; author_name: string; section: string; body: string;
+  id: string; author_id: string | null; author_name: string; section: string; body: string;
   selected_text: string | null; status: Status; created_at: string; updated_at: string;
 };
 export type Job = {

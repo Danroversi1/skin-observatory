@@ -1,7 +1,8 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { getBrowserClient } from '@/lib/supabase/client';
-import { RUNNER_FRESH_MS, STATUSES, statusLabel, type Comment, type Heartbeat, type Job, type Role } from '@/lib/types';
+import { MAX_COMMENT, RUNNER_FRESH_MS, STATUSES, statusLabel, type Comment, type Heartbeat, type Job, type Role } from '@/lib/types';
+import { SECTIONS } from '@/lib/sections';
 
 const ago = (iso: string, now: number) => {
   const s = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000));
@@ -11,6 +12,8 @@ const ago = (iso: string, now: number) => {
   return new Date(iso).toLocaleDateString();
 };
 const ACTIVE = ['queued', 'preparing', 'editing', 'building', 'publishing'];
+const IN_WORK = ['preparing', 'editing', 'building', 'publishing'];
+const sectionLabel = (id: string) => SECTIONS.find((s) => s.id === id)?.label ?? id;
 
 export default function ReviewBoard() {
   const supabase = getBrowserClient();
@@ -22,12 +25,15 @@ export default function ReviewBoard() {
   const [loadedAt, setLoadedAt] = useState<number | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
+  const [uid, setUid] = useState('');
+  const [editing, setEditing] = useState<{ id: string; body: string; section: string } | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState('');
   const [invite, setInvite] = useState({ email: '', role: 'commenter' as Role, note: '' });
 
   const refresh = useCallback(async () => {
     if (!supabase) return;
     const [c, j, h] = await Promise.all([
-      supabase.from('comments').select('id,author_name,section,body,selected_text,status,created_at,updated_at').order('created_at', { ascending: false }),
+      supabase.from('comments').select('id,author_id,author_name,section,body,selected_text,status,created_at,updated_at').order('created_at', { ascending: false }),
       supabase.from('revision_jobs').select('id,comment_id,status,progress,message,error,attempts,max_attempts,claimed_by,commit_sha,deployment_url,updated_at,completed_at'),
       supabase.from('runner_heartbeats').select('runner_id,provider,last_seen_at'),
     ]);
@@ -45,6 +51,7 @@ export default function ReviewBoard() {
     (async () => {
       const { data } = await supabase.auth.getUser();
       if (!data.user) return setRole('signed-out');
+      setUid(data.user.id);
       const { data: r } = await supabase.rpc('claim_invite');
       setRole((r as Role | null) ?? 'no-access');
       if (r) refresh();
@@ -70,6 +77,25 @@ export default function ReviewBoard() {
     const args = fn === 'retry_job' ? { p_job_id: id } : { p_comment_id: id };
     const { error } = await supabase.rpc(fn, args);
     if (error) setError(error.message);
+    await refresh();
+    setBusy('');
+  }
+  async function saveEdit() {
+    if (!supabase || !editing) return;
+    setBusy(editing.id);
+    const { error } = await supabase.rpc('edit_comment', { p_comment_id: editing.id, p_body: editing.body, p_section: editing.section });
+    if (error) setError(error.message);
+    else { setError(''); setEditing(null); }
+    await refresh();
+    setBusy('');
+  }
+  async function remove(id: string) {
+    if (!supabase) return;
+    setBusy(id);
+    const { error } = await supabase.rpc('delete_comment', { p_comment_id: id });
+    if (error) setError(error.message);
+    else setError('');
+    setConfirmDelete('');
     await refresh();
     setBusy('');
   }
@@ -119,14 +145,38 @@ export default function ReviewBoard() {
         {comments.map((c) => {
           const job = jobs[c.id];
           const stalled = job && ACTIVE.includes(job.status) && live.length === 0;
+          const mine = c.author_id === uid && c.status === 'pending';
+          const canEdit = (isOwner && !IN_WORK.includes(c.status) && c.status !== 'resolved') || mine;
+          const canDelete = (isOwner && !IN_WORK.includes(c.status)) || mine;
+          const isEditing = editing?.id === c.id;
           return (
             <article className="item" key={c.id}>
               <div className="meta">
                 <span className={`status ${c.status}`}>{statusLabel(c.status)}</span>
-                <span>{c.section}</span><span>{c.author_name}</span><span>{new Date(c.created_at).toLocaleString()}</span>
+                <span>{sectionLabel(c.section)}</span><span>{c.author_name}</span><span>{new Date(c.created_at).toLocaleString()}</span>
               </div>
               {c.selected_text && <blockquote>{c.selected_text}</blockquote>}
-              <div style={{ whiteSpace: 'pre-wrap' }}>{c.body}</div>
+              {!isEditing && <div style={{ whiteSpace: 'pre-wrap' }}>{c.body}</div>}
+              {isEditing && editing && (
+                <div style={{ display: 'grid', gap: 10 }}>
+                  <div className="field">
+                    <label htmlFor={`sec-${c.id}`}>Section</label>
+                    <select id={`sec-${c.id}`} value={editing.section} onChange={(e) => setEditing({ ...editing, section: e.target.value })}>
+                      {!SECTIONS.some((s) => s.id === editing.section) && <option value={editing.section}>{editing.section}</option>}
+                      {SECTIONS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor={`body-${c.id}`}>Comment</label>
+                    <textarea id={`body-${c.id}`} value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} />
+                    <div className={`count ${editing.body.length > MAX_COMMENT ? 'over' : ''}`}>{editing.body.length} / {MAX_COMMENT}</div>
+                  </div>
+                  <div className="actions" style={{ marginTop: 0 }}>
+                    <button className="btn" disabled={busy === c.id || !editing.body.trim() || editing.body.length > MAX_COMMENT} onClick={saveEdit}>Save changes</button>
+                    <button className="btn ghost" onClick={() => setEditing(null)}>Cancel</button>
+                  </div>
+                </div>
+              )}
 
               {job && (
                 <div style={{ marginTop: 12 }}>
@@ -144,16 +194,31 @@ export default function ReviewBoard() {
                 </div>
               )}
 
-              {isOwner && (
+              {!isEditing && (
                 <div className="actions">
-                  {c.status === 'pending' && (
+                  {isOwner && c.status === 'pending' && (
                     <>
                       <button className="btn" disabled={busy === c.id} onClick={() => act('approve_comment', c.id)}>Approve &amp; queue</button>
                       <button className="btn ghost" disabled={busy === c.id} onClick={() => act('dismiss_comment', c.id)}>Dismiss</button>
                     </>
                   )}
-                  {job && (job.status === 'failed' || job.status === 'action_required') && (
+                  {isOwner && job && (job.status === 'failed' || job.status === 'action_required') && (
                     <button className="btn coral" disabled={busy === job.id} onClick={() => act('retry_job', job.id)}>Retry</button>
+                  )}
+                  {canEdit && confirmDelete !== c.id && (
+                    <button className="btn ghost" onClick={() => { setEditing({ id: c.id, body: c.body, section: c.section }); setConfirmDelete(''); }}>Edit</button>
+                  )}
+                  {canDelete && confirmDelete !== c.id && (
+                    <button className="btn ghost" onClick={() => setConfirmDelete(c.id)}>Delete</button>
+                  )}
+                  {confirmDelete === c.id && (
+                    <>
+                      <span className="jobline err" style={{ alignSelf: 'center' }}>
+                        Delete this note{job ? ' and its revision record' : ''} permanently? This can’t be undone.
+                      </span>
+                      <button className="btn coral" disabled={busy === c.id} onClick={() => remove(c.id)}>Delete permanently</button>
+                      <button className="btn ghost" onClick={() => setConfirmDelete('')}>Keep</button>
+                    </>
                   )}
                 </div>
               )}
