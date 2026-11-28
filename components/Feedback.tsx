@@ -70,6 +70,33 @@ export default function Feedback({ sections }: { sections: readonly { id: string
     return () => { document.removeEventListener('mouseup', onUp); document.removeEventListener('touchend', onUp); };
   }, [sections]);
 
+  const [guestError, setGuestError] = useState('');
+
+  // A review link only stores its token; the guest session starts here, on the first click.
+  async function joinAsGuest() {
+    if (!supabase) return;
+    let token: string | null = null;
+    try { token = localStorage.getItem('so_review_token'); } catch {}
+    if (!token) return;
+    setGuestError('');
+    setAccess('loading');
+    const { data } = await supabase.auth.getUser();
+    if (!data.user) {
+      const { error } = await supabase.auth.signInAnonymously();
+      if (error) { setAccess('signed-out'); return setGuestError('Couldn’t start a guest session. Ask the owner to check that guest sign-in is on.'); }
+    }
+    const { data: role, error } = await supabase.rpc('join_with_link', { p_token: token });
+    if (error) {
+      try { localStorage.removeItem('so_review_token'); } catch {}
+      setAccess('signed-out');
+      return setGuestError(error.message);
+    }
+    try { localStorage.removeItem('so_review_token'); } catch {}
+    const { data: n } = await supabase.rpc('my_display_name');
+    setName((n as string | null) || null);
+    setAccess(role as Role);
+  }
+
   function openPanel(text = '', sec?: string) {
     setQuote(text);
     if (sec) setSection(sec);
@@ -77,6 +104,7 @@ export default function Feedback({ sections }: { sections: readonly { id: string
     setError('');
     setOpen(true);
     setPill(null);
+    if (access === 'signed-out') joinAsGuest();
   }
 
   async function submit(e: React.FormEvent) {
@@ -129,6 +157,7 @@ export default function Feedback({ sections }: { sections: readonly { id: string
           {access === 'loading' && <div className="msg">Checking your access…</div>}
           {access === 'signed-out' && (
             <>
+              {guestError && <div className="msg err">{guestError}</div>}
               <div className="msg">Sign in to comment. Commenting is limited to invited collaborators.</div>
               <a className="btn" href="/login">Sign in</a>
             </>
