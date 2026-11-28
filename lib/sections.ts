@@ -4,7 +4,8 @@
 export const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'research', label: 'The research' },
-  { id: 'data-intelligence', label: 'Niger findings' },
+  { id: 'data-intelligence', label: 'World & Niger findings' },
+  { id: 'youth-version', label: 'In her words' },
   { id: 'story-map', label: 'Journey & story map' },
   { id: 'decisions', label: 'Development agenda' },
   { id: 'casting', label: 'Candidate routes' },
