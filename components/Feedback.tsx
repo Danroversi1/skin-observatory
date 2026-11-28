@@ -134,7 +134,7 @@ export default function Feedback({ sections }: { sections: readonly { id: string
             </>
           )}
           {access === 'no-access' && (
-            <div className="msg err">You’re signed in as {email}, but this address hasn’t been given access to the project. Ask the project owner for an invitation.</div>
+            <div className="msg err">{email ? `You’re signed in as ${email}, but this address hasn’t been given access to the project. Ask the project owner for an invitation.` : 'This browser isn’t connected to the project. Open the review link you were sent.'}</div>
           )}
 
           {needName && (

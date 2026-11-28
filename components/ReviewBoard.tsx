@@ -28,6 +28,8 @@ export default function ReviewBoard() {
   const [uid, setUid] = useState('');
   const [editing, setEditing] = useState<{ id: string; body: string; section: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState('');
+  const [link, setLink] = useState<string | null>(null);
+  const [linkNote, setLinkNote] = useState('');
   const [invite, setInvite] = useState({ email: '', role: 'commenter' as Role, note: '' });
 
   const refresh = useCallback(async () => {
@@ -98,6 +100,29 @@ export default function ReviewBoard() {
     setConfirmDelete('');
     await refresh();
     setBusy('');
+  }
+  const loadLink = useCallback(async () => {
+    if (!supabase) return;
+    const { data } = await supabase.from('review_links').select('token').eq('active', true).maybeSingle();
+    setLink(data?.token ?? null);
+  }, [supabase]);
+  useEffect(() => { if (role === 'owner') loadLink(); }, [role, loadLink]);
+  const linkUrl = link ? `${typeof window === 'undefined' ? '' : window.location.origin}/join/${link}` : '';
+  async function makeLink() {
+    if (!supabase) return;
+    if (link && !window.confirm('Make a new link? The current link stops working and everyone who joined with it will need the new one.')) return;
+    const { error } = await supabase.rpc('create_review_link');
+    setLinkNote(error ? error.message : '');
+    await loadLink();
+  }
+  async function turnOffLink() {
+    if (!supabase || !window.confirm('Turn off the review link? Everyone who joined with it loses access.')) return;
+    const { error } = await supabase.rpc('revoke_review_link');
+    setLinkNote(error ? error.message : 'The review link is off.');
+    await loadLink();
+  }
+  async function copyLink() {
+    try { await navigator.clipboard.writeText(linkUrl); setLinkNote('Link copied.'); } catch { setLinkNote('Select the link and copy it.'); }
   }
   async function sendInvite(e: React.FormEvent) {
     e.preventDefault();
@@ -226,6 +251,26 @@ export default function ReviewBoard() {
           );
         })}
       </div>
+
+      {isOwner && (
+        <div className="item" style={{ marginTop: 32, display: 'grid', gap: 12 }}>
+          <h3>Review link</h3>
+          <p style={{ margin: 0 }}>Anyone with the link can read every note and leave their own, using a name, no email. Their notes still wait for your approval.</p>
+          {link ? (
+            <>
+              <input readOnly value={linkUrl} onFocus={(e) => e.currentTarget.select()} aria-label="Review link" />
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button type="button" className="btn" onClick={copyLink}>Copy link</button>
+                <button type="button" className="btn ghost" onClick={makeLink}>Make a new link</button>
+                <button type="button" className="btn ghost" onClick={turnOffLink}>Turn off</button>
+              </div>
+            </>
+          ) : (
+            <div><button type="button" className="btn" onClick={makeLink}>Create review link</button></div>
+          )}
+          {linkNote && <div className="msg">{linkNote}</div>}
+        </div>
+      )}
 
       {isOwner && (
         <form onSubmit={sendInvite} className="item" style={{ marginTop: 32, display: 'grid', gap: 12 }}>
