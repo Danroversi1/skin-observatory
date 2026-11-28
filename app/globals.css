@@ -14,6 +14,7 @@
 .xref{display:inline-block;font-size:13px;font-weight:700;color:var(--green);text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}.xref:after{content:' →'}.cal-card .xref{font-size:12px}
 .profile.kid p{font-size:18px;line-height:1.55;max-width:none}.data-comparison{margin-top:18px}
 @media(max-width:800px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.stat-grid{grid-template-columns:1fr}.money-table.ladder,.money-table.trail{display:block;overflow-x:auto}}
+sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);text-decoration:none}.footnotes{font-size:13px;color:var(--muted);padding-left:22px;columns:2;column-gap:36px;margin:0}.footnotes li{margin:0 0 7px;break-inside:avoid}.footnotes a{color:var(--green)}.footnotes li:target{background:var(--lime)}@media(max-width:700px){.footnotes{columns:1}}
 
 /* Collaboration tools: feedback panel, review board, sign-in. */
 :root{--card:#fff;--blue-ink:#3d6a8f}
