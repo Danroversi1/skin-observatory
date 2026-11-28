@@ -84,7 +84,7 @@ export default function Feedback({ sections }: { sections: string[] }) {
       setError(error.code === '42501' ? 'You don’t have access to comment on this project.' : error.message);
       setState('idle');
     } else {
-      setState('saved');
+      setState("saved");
       setBody('');
       setQuote('');
     }
@@ -121,7 +121,7 @@ export default function Feedback({ sections }: { sections: string[] }) {
 
           {canComment && state === 'saved' && (
             <>
-              <div className="msg ok">Note saved. It’s pending review by the project owner.</div>
+              <div className="msg ok">{access === 'owner' ? 'Note saved and queued for revision.' : 'Note saved. It’s pending review by the project owner.'}</div>
               <button className="btn ghost" onClick={() => setState('idle')}>Write another</button>
             </>
           )}
