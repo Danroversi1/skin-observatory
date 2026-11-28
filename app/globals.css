@@ -25,6 +25,8 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
 .sched-item .handle{cursor:grab;user-select:none;color:var(--muted);font-size:16px;line-height:1.2;padding:2px 3px;border-radius:3px}.sched-item .handle:hover{background:var(--line);color:var(--ink)}.sched-item .handle:active{cursor:grabbing}
 .sched-movebtn{background:none;border:0;padding:0;margin-top:4px;font-size:12px;color:var(--green);text-decoration:underline;cursor:pointer}.sched-move{margin-top:6px;font-size:13px;padding:4px;max-width:100%}
 .cal-card p.sched-empty{font-style:italic;margin-top:10px}
+.question-list.answered{grid-template-columns:1fr}.question .answer{font:15px/1.5 var(--sans);color:var(--muted);margin:8px 0 0;max-width:none}.status-tag{display:inline-block;margin-right:6px;padding:2px 7px;background:#e5efe6;color:var(--green);font:700 10px var(--sans);letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
+.brief-card.outline{min-height:0}.brief-card.outline h3{margin-top:14px}.brief-card.outline ul{padding-left:18px;margin:0 0 12px;color:var(--muted);font-size:14px}.brief-card.outline li{margin:6px 0}.brief-card.outline li b,.brief-card.outline p b{color:var(--ink)}.brief-card.outline p{font-size:14px}
 
 /* Collaboration tools: feedback panel, review board, sign-in. */
 :root{--card:#fff;--blue-ink:#3d6a8f}
