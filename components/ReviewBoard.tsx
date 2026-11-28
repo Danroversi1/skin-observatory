@@ -87,22 +87,20 @@ export default function ReviewBoard() {
 
   const isOwner = role === 'owner';
   const live = beats.filter((b) => now - new Date(b.last_seen_at).getTime() < RUNNER_FRESH_MS);
-  const lastBeat = beats.map((b) => b.last_seen_at).sort().pop();
   const waiting = Object.values(jobs).filter((j) => ACTIVE.includes(j.status)).length;
   const totals = STATUSES.map((s) => [s, comments.filter((c) => c.status === s).length] as const);
 
   return (
     <>
-      <div className={`runner ${live.length ? 'on' : 'off'}`}>
+      <div className={`runner ${live.length ? 'on' : ''}`}>
         {live.length ? (
           <>Runner connected ({live.map((b) => `${b.runner_id}, ${b.provider}`).join('; ')}). Last check-in {ago(live[0].last_seen_at, now)}.</>
         ) : (
           <>
-            <strong>Runner not connected.</strong>{' '}
-            {lastBeat ? `Its last check-in was ${ago(lastBeat, now)}.` : 'No runner has ever checked in.'}{' '}
+            <strong>Revisions run in working sessions with Claude.</strong>{' '}
             {waiting > 0
-              ? `${waiting} approved ${waiting === 1 ? 'job is' : 'jobs are'} not being worked on and will stay where ${waiting === 1 ? 'it is' : 'they are'} until a runner starts.`
-              : 'Approved notes will wait in the queue until a runner starts.'}
+              ? `${waiting} approved ${waiting === 1 ? 'note is' : 'notes are'} queued and will be worked on in the next session. Nothing is being edited right now.`
+              : 'Nothing is queued. Approved notes wait here until the next session.'}
           </>
         )}
       </div>
@@ -137,7 +135,7 @@ export default function ReviewBoard() {
                     Stage: {statusLabel(job.status)} · {job.progress}% · attempt {job.attempts} of {job.max_attempts} · last update {ago(job.updated_at, now)}
                     {job.commit_sha && <> · commit {job.commit_sha.slice(0, 7)}</>}
                   </div>
-                  {stalled && <div className="jobline err">Not in progress: no runner is connected. This is the last stage it recorded.</div>}
+                  {stalled && <div className="jobline">Waiting for the next working session; not being edited right now.</div>}
                   {!stalled && job.message && !job.error && <div className="jobline">{job.message}</div>}
                   {job.error && <div className="jobline err">{job.error}</div>}
                   {job.status === 'resolved' && job.deployment_url && (

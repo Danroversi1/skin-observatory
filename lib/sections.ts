@@ -1,0 +1,19 @@
+// Section ids match the anchors in content/project.html and the ids used by
+// the comments imported from the old site (which filed "premise" under
+// "research" and "journey" under "story-map").
+export const SECTIONS = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'research', label: 'The research' },
+  { id: 'data-intelligence', label: 'Niger findings' },
+  { id: 'story-map', label: 'Journey & story map' },
+  { id: 'decisions', label: 'Development agenda' },
+  { id: 'casting', label: 'Candidate routes' },
+  { id: 'calendar', label: 'Calendar' },
+  { id: 'budget', label: 'Budget' },
+] as const;
+
+export function sectionFor(el: Element | null): string {
+  const id = el?.closest('.section[id]')?.id ?? 'overview';
+  const mapped = id === 'premise' ? 'research' : id === 'journey' ? 'story-map' : id;
+  return SECTIONS.some((s) => s.id === mapped) ? mapped : 'overview';
+}

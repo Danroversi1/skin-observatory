@@ -2,15 +2,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { getBrowserClient } from '@/lib/supabase/client';
 import { MAX_COMMENT, MAX_SELECTION, type Role } from '@/lib/types';
+import { sectionFor } from '@/lib/sections';
 
 type Access = 'loading' | 'unconfigured' | 'signed-out' | 'no-access' | Role;
 
-export default function Feedback({ sections }: { sections: string[] }) {
+export default function Feedback({ sections }: { sections: readonly { id: string; label: string }[] }) {
   const supabase = getBrowserClient();
   const [pill, setPill] = useState<{ x: number; y: number; text: string; section: string } | null>(null);
   const [open, setOpen] = useState(false);
   const [quote, setQuote] = useState('');
-  const [section, setSection] = useState(sections[0]);
+  const [section, setSection] = useState<string>(sections[0].id);
   const [body, setBody] = useState('');
   const [access, setAccess] = useState<Access>(supabase ? 'loading' : 'unconfigured');
   const [email, setEmail] = useState('');
@@ -44,16 +45,15 @@ export default function Feedback({ sections }: { sections: string[] }) {
         const text = sel?.toString().replace(/\s+/g, ' ').trim() ?? '';
         if (!sel || sel.rangeCount === 0 || text.length < 2) return setPill(null);
         const range = sel.getRangeAt(0);
-        const node = range.commonAncestorContainer;
-        const el = (node.nodeType === 1 ? (node as Element) : node.parentElement)?.closest('[data-section]')
-          ?? (range.startContainer.parentElement?.closest('[data-section]') ?? null);
-        if (!el) return setPill(null);
+        const node = range.startContainer;
+        const el = node.nodeType === 1 ? (node as Element) : node.parentElement;
+        if (!el?.closest('#project')) return setPill(null);
         const rect = range.getBoundingClientRect();
         setPill({
           x: rect.left + rect.width / 2 + window.scrollX,
           y: rect.top + window.scrollY - 8,
           text: text.slice(0, MAX_SELECTION),
-          section: el.getAttribute('data-section') ?? sections[0],
+          section: sectionFor(el),
         });
       }, 0);
     }
@@ -130,7 +130,7 @@ export default function Feedback({ sections }: { sections: string[] }) {
               <div className="field">
                 <label htmlFor="fb-section">Section</label>
                 <select id="fb-section" value={section} onChange={(e) => setSection(e.target.value)}>
-                  {sections.map((s) => <option key={s}>{s}</option>)}
+                  {sections.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
                 </select>
               </div>
               <div className="field">
