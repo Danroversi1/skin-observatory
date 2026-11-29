@@ -14,6 +14,7 @@ const BANDS: { label: string; phases: string[]; bar: string }[] = [
   { label: 'Pre-production', phases: ['prep'], bar: 'prep' },
   { label: 'Production', phases: ['prod'], bar: 'prod' },
   { label: 'Post-production', phases: ['post'], bar: 'post' },
+  { label: 'Book', phases: ['book'], bar: 'book' },
 ];
 
 export default function ScheduleBoard() {
