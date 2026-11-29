@@ -3,6 +3,7 @@
 // "research" and "journey" under "story-map").
 export const SECTIONS = [
   { id: 'overview', label: 'Overview' },
+  { id: 'approach', label: 'The brief' },
   { id: 'research', label: 'The research' },
   { id: 'data-intelligence', label: 'World & Niger findings' },
   { id: 'youth-version', label: 'In her words' },
