@@ -98,7 +98,7 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "position": 70,
   "phase": "rd",
   "body": "Develop the journalist and Fatima age-appropriate study guideline.",
-  "link_href": "#youth-version",
+  "link_href": "/in-her-words#youth-version",
   "link_label": "Starter version"
  },
  {
@@ -251,7 +251,7 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "position": 30,
   "phase": "rd",
   "body": "Match each person to a stop on the question trail.",
-  "link_href": "#question-trail",
+  "link_href": "/story#question-trail",
   "link_label": "Question trail"
  },
  {

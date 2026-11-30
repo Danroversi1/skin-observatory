@@ -18,6 +18,6 @@ export const SECTIONS = [
 
 export function sectionFor(el: Element | null): string {
   const id = el?.closest('.section[id]')?.id ?? 'overview';
-  const mapped = id === 'premise' ? 'research' : id === 'journey' ? 'story-map' : id;
+  const mapped = id === 'premise' ? 'research' : id === 'journey' ? 'story-map' : id === 'investigator' ? 'casting' : id;
   return SECTIONS.some((s) => s.id === mapped) ? mapped : 'overview';
 }
