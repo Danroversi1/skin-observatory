@@ -6,7 +6,7 @@ export const PAGES = [
   { slug: 'story', href: '/story', label: 'The story', title: 'The story' },
   { slug: 'casting', href: '/casting', label: 'Casting', title: 'Finding the young investigator' },
   { slug: 'plan', href: '/plan', label: 'Plan', title: 'Working calendar' },
-  { slug: 'budget', href: '/budget', label: 'Budget', title: 'Budget, hours and scenarios' },
+  { slug: 'budget', href: '/budget', label: 'Budget', title: 'Budget scenarios and hours' },
   { slug: 'sources', href: '/sources', label: 'Sources', title: 'Evidence and references' },
 ] as const;
 export type PageSlug = (typeof PAGES)[number]['slug'];
