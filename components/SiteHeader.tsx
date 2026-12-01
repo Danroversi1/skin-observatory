@@ -11,7 +11,6 @@ export default function SiteHeader() {
         {PAGES.map((p) => (
           <a key={p.slug} href={p.href} aria-current={path === p.href ? 'page' : undefined}>{p.label}</a>
         ))}
-        <a href="/review">Review</a>
       </nav>
     </header>
   );
