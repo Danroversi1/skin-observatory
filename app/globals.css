@@ -100,3 +100,4 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
 .money-table.travelcheck td:first-child{width:18%}.money-table.travelcheck td:nth-child(2){font-weight:400;white-space:normal;width:46%}.money-table.travelcheck td small{color:var(--muted);font-size:12px}.visa{display:inline-block;padding:3px 9px;border-radius:3px;font-size:13px;font-weight:700}.visa.ok{background:#e5efe6;color:#1d5345}.visa.no{background:#f3e5df;color:#8a3a28}
 @media(max-width:900px){.country-grid{grid-template-columns:1fr}.topbar nav{gap:14px;flex-wrap:wrap}}
 .money-table.castcities{margin-bottom:6px}.money-table.castcities td:first-child{width:16%}.money-table.castcities td:nth-child(2){font-weight:400;white-space:normal;width:32%}
+.setting-switch a{padding:5px 12px;border:1px solid var(--line);border-radius:3px;background:#fff}.setting-switch a[aria-current=page]{background:var(--green);border-color:var(--green);color:#fff}
