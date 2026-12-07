@@ -24,8 +24,9 @@ const ALL_PAGES = [
   { slug: 'casting-africa', href: '/casting-africa', label: 'Casting: Africa', title: 'Casting options: Africa', parent: 'casting' },
   { slug: 'casting-india', href: '/casting-india', label: 'Casting: India', title: 'Casting options: India', parent: 'casting' },
     { slug: 'plan', href: '/plan', label: 'Plan', title: 'Working calendar' },
+  { slug: 'spec', href: '/spec', label: 'Spec', title: 'Spec for production partners', partnerOnly: true },
   { slug: 'budget', href: '/budget', label: 'Budget', title: PARTNER_VIEW ? 'Budget: ballpark request' : 'Budget scenarios and hours' },
   { slug: 'sources', href: '/sources', label: 'Sources', title: 'Evidence and references' },
 ] as const;
 export type PageSlug = (typeof ALL_PAGES)[number]['slug'];
-export const PAGES = ALL_PAGES;
+export const PAGES = ALL_PAGES.filter((p) => PARTNER_VIEW || !('partnerOnly' in p));
