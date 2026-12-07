@@ -138,3 +138,9 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
 .girls{display:flex;gap:5px}.girls i{width:13px;height:13px;border-radius:50%;background:#e6ebe6;display:block}.girls i.on{background:var(--coral)}
 .dbar{position:relative;display:block;height:13px;background:#eef1ec}.dbar span{position:absolute;left:0;top:0;bottom:0;background:var(--green)}.dbar em{position:absolute;right:0;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
 @media (max-width:760px){.kp-row{grid-template-columns:1fr;gap:8px}}
+
+/* Director reels */
+.role.director{background:#fff;border:1px solid var(--line);padding:16px 18px}
+.role.director .tier{display:inline-block;margin-bottom:6px;font:700 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:2px;background:#eef1ec;color:var(--muted)}
+.role.director .tier.t1{background:#e8c25a;color:#132127}.role.director .tier.t2{background:#f3dc9b;color:#132127}.role.director .tier.t3{background:var(--lime);color:#132127}
+.role.director .reel{display:table;margin-top:10px;font:700 13px var(--sans);color:#fff;background:var(--green);padding:7px 11px;border-radius:3px;text-decoration:none}.role.director .reel:hover{background:var(--ink)}.role.director .reel.none{background:#eef1ec;color:var(--muted);font-weight:400}
