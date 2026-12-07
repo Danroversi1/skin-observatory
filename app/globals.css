@@ -109,3 +109,9 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
 .money-table.studyrec th:nth-child(3),.money-table.studyrec td:nth-child(3){width:36%}
 @media (max-width:720px){.money-table.studyrec{table-layout:auto}}
 .money-table.studyrec th,.money-table.studyrec td{white-space:normal;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+
+/* Casting option pages */
+.money-table.castopt th:nth-child(1),.money-table.castopt td:nth-child(1){width:22%}.money-table.castopt th:nth-child(2),.money-table.castopt td:nth-child(2){width:42%;font-weight:400}.money-table.castopt th:nth-child(3),.money-table.castopt td:nth-child(3){width:36%}
+.money-table.castopt.afr td:first-child{font-weight:400}
+.partner-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:10px}
+@media (max-width:720px){.partner-list{grid-template-columns:1fr}}
