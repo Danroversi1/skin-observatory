@@ -7,7 +7,7 @@ export const PARTNER_VIEW = process.env.NEXT_PUBLIC_PARTNER_VIEW === '1';
 const ALL_PAGES = [
   { slug: 'index', href: '/', label: 'Overview', title: 'Overview' },
   { slug: 'study', href: '/study', label: 'The study', title: 'The study, in plain language' },
-  { slug: 'world-niger', href: '/world-niger', label: 'World & Niger', title: 'World and Niger findings' },
+  { slug: 'world-niger', href: '/world-niger', label: 'World & ______', title: 'World and Niger findings' },
   { slug: 'world-india', href: '/world-india', label: 'World & India', title: 'World and India findings: Banswara', parent: 'world-niger' },
   { slug: 'world-morocco', href: '/world-morocco', label: 'World & Morocco', title: 'World and Morocco findings: Asni', parent: 'world-niger' },
   { slug: 'in-her-words', href: '/in-her-words', label: 'In her words', title: 'The study, in her words' },

@@ -101,3 +101,11 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
 @media(max-width:900px){.country-grid{grid-template-columns:1fr}.topbar nav{gap:14px;flex-wrap:wrap}}
 .money-table.castcities{margin-bottom:6px}.money-table.castcities td:first-child{width:16%}.money-table.castcities td:nth-child(2){font-weight:400;white-space:normal;width:32%}
 .setting-switch a{padding:5px 12px;border:1px solid var(--line);border-radius:3px;background:#fff}.setting-switch a[aria-current=page]{background:var(--green);border-color:var(--green);color:#fff}
+
+/* Country record from the study */
+.money-table.studyrec{table-layout:fixed;width:100%}
+.money-table.studyrec th:nth-child(1),.money-table.studyrec td:nth-child(1){width:24%}
+.money-table.studyrec th:nth-child(2),.money-table.studyrec td:nth-child(2){width:40%}
+.money-table.studyrec th:nth-child(3),.money-table.studyrec td:nth-child(3){width:36%}
+@media (max-width:720px){.money-table.studyrec{table-layout:auto}}
+.money-table.studyrec th,.money-table.studyrec td{white-space:normal;text-align:left;vertical-align:top;overflow-wrap:anywhere}
