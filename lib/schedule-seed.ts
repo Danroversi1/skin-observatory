@@ -7,7 +7,7 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "week": 1,
   "position": 10,
   "phase": "rd",
-  "body": "Confirm Niger as the lead setting; build the Niger–Australia comparison.",
+  "body": "Confirm the three settings (Maghreb, Africa, India); build the country comparisons.",
   "link_href": null,
   "link_label": null
  },
@@ -16,7 +16,7 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "week": 1,
   "position": 20,
   "phase": "rd",
-  "body": "Verify the 18-versus-16 count and definitions with the study team.",
+  "body": "Verify each candidate country’s count and definitions with the study team.",
   "link_href": null,
   "link_label": null
  },
@@ -98,7 +98,7 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "position": 70,
   "phase": "rd",
   "body": "Develop the journalist and Fatima age-appropriate study guideline.",
-  "link_href": "/in-her-words#youth-version",
+  "link_href": "/in-her-words-maghreb#youth-version",
   "link_label": "Starter version"
  },
  {
@@ -241,7 +241,7 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "week": 9,
   "position": 20,
   "phase": "rd",
-  "body": "Add a source-check for the Niger count and Niamey distribution.",
+  "body": "Add a source-check for her country’s count and where its dermatologists work.",
   "link_href": null,
   "link_label": null
  },
@@ -251,7 +251,7 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "position": 30,
   "phase": "rd",
   "body": "Match each person to a stop on the question trail.",
-  "link_href": "/story#question-trail",
+  "link_href": "/story-maghreb#question-trail",
   "link_label": "Question trail"
  },
  {
@@ -322,7 +322,7 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "week": 19,
   "position": 10,
   "phase": "post",
-  "body": "Build the story edit; reconcile and fact-check the Niger dermatologist counts, dates, and definitions.",
+  "body": "Build the story edit; reconcile and fact-check her country’s dermatologist counts, dates, and definitions.",
   "link_href": null,
   "link_label": null
  },
