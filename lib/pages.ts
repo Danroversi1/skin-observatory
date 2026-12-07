@@ -7,9 +7,9 @@ export const PARTNER_VIEW = process.env.NEXT_PUBLIC_PARTNER_VIEW === '1';
 const ALL_PAGES = [
   { slug: 'index', href: '/', label: 'Overview', title: 'Overview' },
   { slug: 'study', href: '/study', label: 'The study', title: 'The study, in plain language' },
-  { slug: 'world-maghreb', href: '/world-maghreb', label: 'Countries & Dermatology', title: 'Country data: the Maghreb' },
-  { slug: 'world-africa', href: '/world-africa', label: 'Countries & Dermatology: Africa', title: 'Country data: six African countries', parent: 'world-maghreb' },
-  { slug: 'world-india', href: '/world-india', label: 'Countries & Dermatology: India', title: 'Country data: India and Banswara', parent: 'world-maghreb' },
+  { slug: 'world-maghreb', href: '/world-maghreb', label: 'Countries & Dermatology', title: 'Countries & Dermatology: the Maghreb' },
+  { slug: 'world-africa', href: '/world-africa', label: 'Countries & Dermatology: Africa', title: 'Countries & Dermatology: six African countries', parent: 'world-maghreb' },
+  { slug: 'world-india', href: '/world-india', label: 'Countries & Dermatology: India', title: 'Countries & Dermatology: India and Banswara', parent: 'world-maghreb' },
   { slug: 'countries', href: '/countries', label: 'Countries and Girl Education', title: 'Countries and candidate towns' },
   { slug: 'in-her-words-maghreb', href: '/in-her-words-maghreb', label: 'In her words', title: 'The study, in her words: Asni' },
   { slug: 'in-her-words-africa', href: '/in-her-words-africa', label: 'In her words: Africa', title: 'The study, in her words: Africa', parent: 'in-her-words-maghreb' },
