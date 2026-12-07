@@ -8,9 +8,9 @@ import { SECTIONS } from '@/lib/sections';
 
 // Each page body is HTML in content/pages/<slug>.html. Revisions edit those files.
 export default function PageShell({ slug }: { slug: PageSlug }) {
-  let html = readFileSync(path.join(process.cwd(), 'content', 'pages', `${slug}.html`), 'utf8');
-  // The partner mirror has no Budget page, so links to it are dropped.
-  if (PARTNER_VIEW) html = html.replace(/<a [^>]*href="\/budget[^"]*"[^>]*>[^<]*<\/a>,?\s*/g, '');
+  // The partner mirror shows a ballpark request in place of our budget.
+  const file = PARTNER_VIEW && slug === 'budget' ? 'budget-partner' : slug;
+  const html = readFileSync(path.join(process.cwd(), 'content', 'pages', `${file}.html`), 'utf8');
   const i = PAGES.findIndex((p) => p.slug === slug);
   const prev = PAGES[i - 1], next = PAGES[i + 1];
   return (

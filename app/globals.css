@@ -144,3 +144,6 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
 .role.director .tier{display:inline-block;margin-bottom:6px;font:700 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:2px;background:#eef1ec;color:var(--muted)}
 .role.director .tier.t1{background:#e8c25a;color:#132127}.role.director .tier.t2{background:#f3dc9b;color:#132127}.role.director .tier.t3{background:var(--lime);color:#132127}
 .role.director .reel{display:table;margin-top:10px;font:700 13px var(--sans);color:#fff;background:var(--green);padding:7px 11px;border-radius:3px;text-decoration:none}.role.director .reel:hover{background:var(--ink)}.role.director .reel.none{background:#eef1ec;color:var(--muted);font-weight:400}
+
+.money-table.ballpark td.fill{background:#fbfcf8;border-left:1px dashed var(--line);min-width:180px}
+.money-table.ballpark td:nth-child(2){font-weight:400;color:var(--muted)}
