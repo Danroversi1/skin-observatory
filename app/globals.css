@@ -129,3 +129,12 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
 .derm-map .dl{font:700 11px var(--sans);fill:#132127;paint-order:stroke;stroke:#fff;stroke-width:3px}.derm-map .dv{font:11px var(--sans);fill:#132127;paint-order:stroke;stroke:#fff;stroke-width:3px}.derm-map .dk{font:11px var(--sans);fill:#53646b}
 .ladder tr.ref td{color:var(--muted)}
 .cc-rank{font:600 12px var(--sans);color:var(--coral);margin:2px 0}
+
+/* In her words: all-country picture */
+.kidpic{background:#fff;border:1px solid var(--line);padding:6px 22px;margin-bottom:10px}
+.kp-row{display:grid;grid-template-columns:130px 1fr 1fr;gap:22px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.kp-row:last-child{border-bottom:0}
+.kp-c b{font:400 20px var(--serif);color:var(--ink)}
+.kp-t{display:block;font:13px var(--sans);color:var(--ink);margin-top:5px}.kp-t small{color:var(--muted)}
+.girls{display:flex;gap:5px}.girls i{width:13px;height:13px;border-radius:50%;background:#e6ebe6;display:block}.girls i.on{background:var(--coral)}
+.dbar{position:relative;display:block;height:13px;background:#eef1ec}.dbar span{position:absolute;left:0;top:0;bottom:0;background:var(--green)}.dbar em{position:absolute;right:0;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+@media (max-width:760px){.kp-row{grid-template-columns:1fr;gap:8px}}
