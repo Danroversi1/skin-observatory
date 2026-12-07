@@ -1,8 +1,11 @@
+import { notFound } from 'next/navigation';
 import JoinReview from '@/components/JoinReview';
+import { PARTNER_VIEW } from '@/lib/pages';
 
 export const metadata = { title: 'Skin Observatory', robots: { index: false, follow: false } };
 
 export default async function JoinPage({ params }: { params: Promise<{ token: string }> }) {
+  if (PARTNER_VIEW) notFound();
   const { token } = await params;
   return (
     <main className="review">

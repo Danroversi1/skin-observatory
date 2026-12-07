@@ -1,6 +1,9 @@
+import { notFound } from 'next/navigation';
 import LoginForm from '@/components/LoginForm';
+import { PARTNER_VIEW } from '@/lib/pages';
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string }> }) {
+  if (PARTNER_VIEW) notFound();
   const { error, next } = await searchParams;
   return (
     <main className="login">

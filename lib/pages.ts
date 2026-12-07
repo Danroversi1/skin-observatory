@@ -1,4 +1,8 @@
-export const PAGES = [
+// Partner view: a mirror of the site for production partners, without the Budget page,
+// the notes tool or the review board. Set NEXT_PUBLIC_PARTNER_VIEW=1 on that deployment.
+export const PARTNER_VIEW = process.env.NEXT_PUBLIC_PARTNER_VIEW === '1';
+
+const ALL_PAGES = [
   { slug: 'index', href: '/', label: 'Overview', title: 'Overview' },
   { slug: 'study', href: '/study', label: 'The study', title: 'The study, in plain language' },
   { slug: 'world-niger', href: '/world-niger', label: 'World & Niger', title: 'World and Niger findings' },
@@ -10,4 +14,5 @@ export const PAGES = [
   { slug: 'budget', href: '/budget', label: 'Budget', title: 'Budget scenarios and hours' },
   { slug: 'sources', href: '/sources', label: 'Sources', title: 'Evidence and references' },
 ] as const;
-export type PageSlug = (typeof PAGES)[number]['slug'];
+export type PageSlug = (typeof ALL_PAGES)[number]['slug'];
+export const PAGES = ALL_PAGES.filter((p) => !(PARTNER_VIEW && p.slug === 'budget'));
