@@ -121,3 +121,5 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
 .timeline-wrap,.table-scroll{overflow-x:auto}
 .cc-region{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:2px}
 @media (max-width:900px){.money-table.studywide{display:block;overflow-x:auto}}
+
+.country-map .mc.d{fill:#eef4d6;stroke:#246857;stroke-width:1;stroke-dasharray:3 3}
