@@ -123,3 +123,9 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
 @media (max-width:900px){.money-table.studywide{display:block;overflow-x:auto}}
 
 .country-map .mc.d{fill:#eef4d6;stroke:#246857;stroke-width:1;stroke-dasharray:3 3}
+
+/* Dermatology map */
+.derm-map .dm{stroke:#fff;stroke-width:.8}.derm-map .b1{fill:#f3d9cf}.derm-map .b2{fill:#e7c48a}.derm-map .b3{fill:#d8ed8f}.derm-map .b4{fill:#7fbf9a}.derm-map .b5{fill:#246857}
+.derm-map .dl{font:700 11px var(--sans);fill:#132127;paint-order:stroke;stroke:#fff;stroke-width:3px}.derm-map .dv{font:11px var(--sans);fill:#132127;paint-order:stroke;stroke:#fff;stroke-width:3px}.derm-map .dk{font:11px var(--sans);fill:#53646b}
+.ladder tr.ref td{color:var(--muted)}
+.cc-rank{font:600 12px var(--sans);color:var(--coral);margin:2px 0}
