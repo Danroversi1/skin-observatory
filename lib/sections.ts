@@ -9,6 +9,7 @@ export const SECTIONS = [
   { id: 'youth-version', label: 'In her words' },
   { id: 'story-map', label: 'Journey & story map' },
   { id: 'decisions', label: 'Development agenda' },
+  { id: 'countries', label: 'Countries' },
   { id: 'casting', label: 'Candidate routes' },
   { id: 'calendar', label: 'Calendar' },
   { id: 'budget', label: 'Budget' },
