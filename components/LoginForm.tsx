@@ -15,9 +15,12 @@ export default function LoginForm({ next }: { next: string }) {
     e.preventDefault();
     setState('sending');
     setError('');
+    document.cookie = `so_next=${encodeURIComponent(next)}; path=/; max-age=3600; samesite=lax; secure`;
     const { error } = await supabase!.auth.signInWithOtp({
       email: email.trim(),
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
+      // The redirect is the bare callback address, with no query string, so it matches
+      // Supabase's allow list exactly; where to land afterwards travels in a cookie.
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
     });
     if (error) {
       setError(error.message);

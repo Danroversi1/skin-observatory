@@ -5,7 +5,8 @@ import { getServerClient } from '@/lib/supabase/server';
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const code = url.searchParams.get('code');
-  const next = url.searchParams.get('next') ?? '/';
+  const cookieNext = request.cookies.get('so_next')?.value;
+  const next = url.searchParams.get('next') ?? (cookieNext ? decodeURIComponent(cookieNext) : '/');
   const dest = new URL(next.startsWith('/') && !next.startsWith('//') ? next : '/', url.origin);
   const supabase = await getServerClient();
   if (!supabase || !code) {
@@ -16,5 +17,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(new URL('/login?error=link', url.origin));
   }
   await supabase.rpc('claim_invite');
-  return NextResponse.redirect(dest);
+  const res = NextResponse.redirect(dest);
+  res.cookies.delete('so_next');
+  return res;
 }
