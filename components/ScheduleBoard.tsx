@@ -10,7 +10,7 @@ const sortItems = (list: ScheduleItem[]) => [...list].sort((a, b) => a.week - b.
 // Film phases shown as bands in "At a glance"; each band spans the first to
 // the last week that holds an item of that phase.
 const BANDS: { label: string; phases: string[]; bar: string }[] = [
-  { label: 'Research & development', phases: ['rd', 'greenlight'], bar: 'rd' },
+  { label: 'Casting, Narrative R&D, Bidding', phases: ['rd', 'greenlight'], bar: 'rd' },
   { label: 'Pre-production', phases: ['prep'], bar: 'prep' },
   { label: 'Production', phases: ['prod'], bar: 'prod' },
   { label: 'Post-production', phases: ['post'], bar: 'post' },

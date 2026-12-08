@@ -5,7 +5,7 @@ export type ScheduleItem = {
 };
 
 export const PHASES: Record<string, { label: string; bar: string }> = {
-  rd: { label: 'Research & development', bar: 'rd' },
+  rd: { label: 'Casting, Narrative R&D, Bidding', bar: 'rd' },
   greenlight: { label: 'R&D greenlight', bar: 'rd' },
   prep: { label: 'Pre-production', bar: 'prep' },
   prod: { label: 'Production', bar: 'prod' },
