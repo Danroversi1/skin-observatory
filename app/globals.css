@@ -149,3 +149,7 @@ sup.fn{font:700 11px var(--sans);margin-left:2px}sup.fn a{color:var(--green);tex
 .money-table.ballpark td:nth-child(2){font-weight:400;color:var(--muted)}
 
 .spec-list{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}.spec-list li{counter-increment:s;background:#fff;border:1px solid var(--line);padding:20px 22px 20px 74px;position:relative;font-size:17px;color:var(--muted)}.spec-list li:before{content:counter(s);position:absolute;left:22px;top:16px;font:30px var(--serif);color:var(--green)}.spec-list li b{display:block;color:var(--ink);font:22px/1.2 var(--serif);margin-bottom:4px}
+/* Countries marked as potential for casting */
+.pot-badge{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 7px;border-radius:999px;background:#b5562b;color:#fff;font:700 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+tr.potential td{background:#fbeee3}
+.country-card.potential{border:2px solid #b5562b;background:#fffaf5}
