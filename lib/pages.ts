@@ -23,6 +23,7 @@ const ALL_PAGES = [
   { slug: 'casting-maghreb', href: '/casting-maghreb', label: 'Casting: Maghreb', title: 'Casting options: the Maghreb', parent: 'casting' },
   { slug: 'casting-africa', href: '/casting-africa', label: 'Casting: Africa', title: 'Casting options: Africa', parent: 'casting' },
   { slug: 'casting-india', href: '/casting-india', label: 'Casting: India', title: 'Casting options: India', parent: 'casting' },
+  { slug: 'directors', href: '/directors', label: 'Directors', title: 'Women documentary directors' },
     { slug: 'plan', href: '/plan', label: 'Plan', title: 'Working calendar' },
   { slug: 'spec', href: '/spec', label: 'Spec', title: 'Spec for production partners', partnerOnly: true },
   { slug: 'budget', href: '/budget', label: 'Budget', title: PARTNER_VIEW ? 'Budget: ballpark request' : 'Budget scenarios and hours' },

@@ -11,6 +11,7 @@ export const SECTIONS = [
   { id: 'decisions', label: 'Development agenda' },
   { id: 'countries', label: 'Countries and Girl Education' },
   { id: 'casting', label: 'Candidate routes' },
+  { id: 'directors', label: 'Directors' },
   { id: 'calendar', label: 'Calendar' },
   { id: 'budget', label: 'Budget' },
   { id: 'scenarios', label: 'Budget scenarios' },
