@@ -11,7 +11,7 @@ export const PHASES: Record<string, { label: string; bar: string }> = {
   prod: { label: 'Production', bar: 'prod' },
   post: { label: 'Post-production', bar: 'post' },
   book: { label: 'Book development', bar: 'book' },
-  decision: { label: 'Next-stage decision', bar: 'book' },
+  decision: { label: 'After delivery', bar: 'book' },
 };
 
 // 23 planning weeks: W01 starts Monday November 30, 2026; W22 ends April 30, 2027; W23 is May 3–9, 2027.

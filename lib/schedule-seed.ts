@@ -330,7 +330,7 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "id": "00000000-0000-4000-8000-000000000037",
   "week": 19,
   "position": 20,
-  "phase": "book",
+  "phase": "decision",
   "body": "Develop book outline and sample chapter.",
   "link_href": null,
   "link_label": null
