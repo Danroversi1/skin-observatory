@@ -3,6 +3,42 @@
 import type { ScheduleItem } from './schedule';
 export const SCHEDULE_SEED: ScheduleItem[] = [
  {
+  "id": "00000000-0000-4000-8000-000000000001",
+  "week": 1,
+  "position": 10,
+  "phase": "rd",
+  "body": "Confirm the three settings (Maghreb, Africa, India); build the country comparisons.",
+  "link_href": null,
+  "link_label": null
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000002",
+  "week": 1,
+  "position": 20,
+  "phase": "rd",
+  "body": "Verify each candidate country’s count and definitions with the study team.",
+  "link_href": null,
+  "link_label": null
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000003",
+  "week": 1,
+  "position": 30,
+  "phase": "rd",
+  "body": "All outreach starts this week.",
+  "link_href": null,
+  "link_label": null
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000004",
+  "week": 1,
+  "position": 40,
+  "phase": "rd",
+  "body": "Work with L’Oréal to reach out and schedule a call with ILDS; coordinate to get all the raw data from the study.",
+  "link_href": null,
+  "link_label": null
+ },
+ {
   "id": "00000000-0000-4000-8000-000000000005",
   "week": 2,
   "position": 10,
@@ -71,42 +107,6 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "position": 80,
   "phase": "rd",
   "body": "Open question: do we need an educator consultant?",
-  "link_href": null,
-  "link_label": null
- },
- {
-  "id": "00000000-0000-4000-8000-000000000001",
-  "week": 2,
-  "position": 110,
-  "phase": "rd",
-  "body": "Confirm the three settings (Maghreb, Africa, India); build the country comparisons.",
-  "link_href": null,
-  "link_label": null
- },
- {
-  "id": "00000000-0000-4000-8000-000000000002",
-  "week": 2,
-  "position": 120,
-  "phase": "rd",
-  "body": "Verify each candidate country’s count and definitions with the study team.",
-  "link_href": null,
-  "link_label": null
- },
- {
-  "id": "00000000-0000-4000-8000-000000000003",
-  "week": 2,
-  "position": 130,
-  "phase": "rd",
-  "body": "All outreach starts this week.",
-  "link_href": null,
-  "link_label": null
- },
- {
-  "id": "00000000-0000-4000-8000-000000000004",
-  "week": 2,
-  "position": 140,
-  "phase": "rd",
-  "body": "Work with L’Oréal to reach out and schedule a call with ILDS; coordinate to get all the raw data from the study.",
   "link_href": null,
   "link_label": null
  },
