@@ -129,7 +129,7 @@ export default function ScheduleBoard() {
         return (
           <div className="timeline-row" key={b.label}><b>{b.label}</b>
             <span className={`bar ${b.bar}`} style={{ gridColumn: `${from + 1} / span ${n}` }}>
-              {from === to ? wk(from) : `${wk(from)}–${wk(to)}`} · {n} {n === 1 ? 'week' : 'weeks'}
+              {from === to ? wk(from) : `${wk(from)}–${wk(to)}`} · from {WEEKS[from - 1]?.split('–')[0]} · {n} {n === 1 ? 'week' : 'weeks'}
             </span>
           </div>
         );
