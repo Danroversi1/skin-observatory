@@ -15,6 +15,8 @@ export const SECTIONS = [
   { id: 'budget', label: 'Budget' },
   { id: 'scenarios', label: 'Budget scenarios' },
   { id: 'production-management', label: 'Production management' },
+  { id: 'spec', label: 'Partner version: Spec' },
+  { id: 'ballpark', label: 'Partner version: Ballpark request' },
 ] as const;
 
 export function sectionFor(el: Element | null): string {

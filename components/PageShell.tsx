@@ -25,7 +25,7 @@ export default function PageShell({ slug }: { slug: PageSlug }) {
       </nav>
       <footer className="wrap footer"><span>Working concept · L’Oréal / Skin Observatory</span><span>Research-led storytelling, guided by a young reporter.</span></footer>
       {slug === 'plan' && <ScheduleBoard />}
-      {!PARTNER_VIEW && <Feedback sections={SECTIONS} />}
+      <Feedback sections={SECTIONS} ownerOnly={PARTNER_VIEW} />
     </>
   );
 }

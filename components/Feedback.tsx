@@ -6,7 +6,9 @@ import { sectionFor } from '@/lib/sections';
 
 type Access = 'loading' | 'unconfigured' | 'signed-out' | 'no-access' | Role;
 
-export default function Feedback({ sections }: { sections: readonly { id: string; label: string }[] }) {
+// ownerOnly: on the partner mirror the box exists for the project owner alone;
+// everyone else sees nothing at all, not even a sign-in prompt.
+export default function Feedback({ sections, ownerOnly = false }: { sections: readonly { id: string; label: string }[]; ownerOnly?: boolean }) {
   const supabase = getBrowserClient();
   const [pill, setPill] = useState<{ x: number; y: number; text: string; section: string } | null>(null);
   const [open, setOpen] = useState(false);
@@ -140,6 +142,7 @@ export default function Feedback({ sections }: { sections: readonly { id: string
     setEditingName(false);
   }
   const over = body.length > MAX_COMMENT;
+  if (ownerOnly && access !== 'owner') return null;
 
   return (
     <>

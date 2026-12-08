@@ -1,7 +1,7 @@
 // Pages with a `parent` are setting variants: they are reached from the switcher on
 // the parent page and stay out of the top navigation.
 // Partner view: a mirror of the site for production partners, without the Budget page,
-// the notes tool or the review board. Set NEXT_PUBLIC_PARTNER_VIEW=1 on that deployment.
+// the review board. The notes box appears there only for the signed-in owner. Set NEXT_PUBLIC_PARTNER_VIEW=1 on that deployment.
 export const PARTNER_VIEW = process.env.NEXT_PUBLIC_PARTNER_VIEW === '1';
 
 const ALL_PAGES = [
