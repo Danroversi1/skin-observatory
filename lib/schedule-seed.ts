@@ -273,6 +273,15 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "link_label": null
  },
  {
+  "id": "00000000-0000-4000-8000-000000000035",
+  "week": 12,
+  "position": 20,
+  "phase": "post",
+  "body": "Ingest, transcript, translation, paper edit, and first assembly.",
+  "link_href": null,
+  "link_label": null
+ },
+ {
   "id": "00000000-0000-4000-8000-000000000031",
   "week": 13,
   "position": 10,
@@ -305,15 +314,6 @@ export const SCHEDULE_SEED: ScheduleItem[] = [
   "position": 10,
   "phase": "prod",
   "body": "Film local-official and researcher interviews where appropriate; capture reflection and pickups; wrap.",
-  "link_href": null,
-  "link_label": null
- },
- {
-  "id": "00000000-0000-4000-8000-000000000035",
-  "week": 18,
-  "position": 10,
-  "phase": "post",
-  "body": "Ingest, transcript, translation, paper edit, and first assembly.",
   "link_href": null,
   "link_label": null
  },
